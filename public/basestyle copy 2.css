@@ -1,0 +1,152 @@
+/* Global page styling */
+header {
+    background: linear-gradient(
+        to bottom,
+        #e8fcf7 0%,       /* soft warm highlight (less icy) */
+        #a9dcdc 30%,      /* balanced teal chrome */
+        #5fa8a8 65%,      /* deeper teal metal */
+        #b7efef 100%      /* reflective base */
+    );
+
+    padding: 20px 20px 10px;
+    text-align: center;
+    color: white;
+    position: relative;
+
+    /* Enhanced metallic shine */
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.45),
+        inset 0 3px 6px rgba(255, 255, 255, 0.75),  /* top chrome shine */
+        inset 0 -4px 10px rgba(0, 0, 0, 0.35);      /* deeper bottom shadow */
+
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+header h1 {
+    color: rgb(225, 206, 68); /* gold */
+    margin: 0 0 15px;
+
+    text-shadow:
+        0 0 6px rgba(0, 0, 0, 0.45),
+        0 0 14px rgba(255, 255, 200, 0.45);
+}
+/* Navigation now lives inside the header */
+header nav {
+    margin-top: 10px;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    }
+
+header nav ul li {
+    display: inline-block;
+    margin: 15px;
+}
+
+header nav ul li a {
+    display: block;
+    color:    teal;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover,
+header nav ul li a[aria-current="page"] {
+    background-color: whitesmoke;
+    text-decoration: underline;
+}
+
+h2, p {
+  margin: 10px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+}
+
+ul li a {
+  display: block;
+  color:    teal;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+ul li a:hover {
+  background-color: whitesmoke;
+  text-decoration: underline;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #222;
+}
+
+/* Main content */
+main {
+    padding: 20px;
+    max-width: 900px;
+    text-align: left;
+}
+
+/* Headings */
+h2, h3 {
+    color: rgb(225, 206, 68);
+    margin-top: 30px;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th,
+table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #e6f2f2;
+    color: teal;
+}
+
+/* Lists */
+ul, ol {
+    margin-left: 20px;
+}
+
+/* Footer */
+footer {
+    background-color: #f2f2f2;
+    padding: 15px;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+
+
+
+
+

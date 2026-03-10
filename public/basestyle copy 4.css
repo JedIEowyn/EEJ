@@ -1,0 +1,321 @@
+/* Base / global */
+:root{
+  --teal: #5fa8a8;
+  --teal-dark: #2f7f7f;
+  --gold: rgb(225,206,68);
+  --page-max: 1100px;
+  --content-max: 900px;
+}
+
+/* Reset small defaults */
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #222;
+  line-height: 1.5;
+  background: #fff;
+}
+
+/* ---------------------------
+   Responsive media defaults
+   --------------------------- */
+
+/* Make images, SVGs, pictures and video responsive by default */
+img, picture, svg, video {
+  max-width: 100%;
+  height: auto;
+  /* removes inline whitespace and helps with layout */
+  vertical-align: middle;
+  object-fit: contain;       /* sensible default for replaced elements */
+  margin-left: auto;         /* center block-level media by default */
+  margin-right: auto;
+}
+
+/* Utility: fill and crop */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Aspect-ratio helpers (modern) */
+.aspect-box {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9; /* default; override with inline style or modifier */
+}
+.aspect-box > img,
+.aspect-box > picture,
+.aspect-box > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Fallback aspect ratio technique for older browsers */
+.aspect-16-9 { position: relative; width: 100%; padding-top: 56.25%; overflow: hidden; }
+.aspect-4-3  { position: relative; width: 100%; padding-top: 75%; overflow: hidden; }
+.aspect-1-1  { position: relative; width: 100%; padding-top: 100%; overflow: hidden; }
+.aspect-16-9 > img,
+.aspect-4-3 > img,
+.aspect-1-1 > img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center;
+}
+
+/* Figures */
+figure { margin: 0 0 1rem; margin-left: auto; margin-right: auto; text-align: center; }
+figure img { width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption { font-size: .9rem; color: #555; margin-top: .5rem; }
+
+/* ---------------------------
+   Header and navigation
+   --------------------------- */
+
+header{
+  background: linear-gradient(to bottom,#e8fcf7 0%,#a9dcdc 30%,#5fa8a8 65%,#b7efef 100%);
+  padding:20px 16px 12px;
+  text-align:center;
+  color:white;
+  position:relative;
+  box-shadow:0 0 20px rgba(0,0,0,.45), inset 0 3px 6px rgba(255,255,255,.75), inset 0 -4px 10px rgba(0,0,0,.35);
+  border-top:1px solid rgba(255,255,255,.75);
+  border-bottom:1px solid rgba(0,0,0,.45);
+}
+
+/* Title */
+header h1{
+  color:var(--gold);
+  margin:0 0 12px;
+  font-size:1.6rem;
+  text-shadow:0 0 6px rgba(0,0,0,.45), 0 0 14px rgba(255,255,200,.45);
+}
+
+/* Nav container */
+header nav { margin-top: 8px; }
+
+/* Shared nav/list styles */
+.header-nav, .site-list{
+  list-style: none;
+  padding: 0;
+  margin: 20 auto;
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* allow wrapping on small screens */
+  background: transparent;
+  transition: max-height 0.28s ease, opacity 0.22s ease;
+  overflow: hidden;
+}
+
+/* Nav items */
+.header-nav li, .site-list li { margin: 0; }
+.header-nav a, .site-list a{
+  display: block;
+  color: var(--teal-dark);
+  padding: 12px 14px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.header-nav a:hover, .site-list a:hover,
+.header-nav a[aria-current="page"]{
+  background: whitesmoke;
+  text-decoration: underline;
+}
+
+/* Main content container */
+.container{
+  width: 90%;
+  max-width: var(--content-max);
+  margin: 18px auto;
+  padding: 0 6px;
+  text-align: left;
+}
+
+/* Headings */
+h2, h3 { color: var(--gold); margin-top: 28px; }
+
+/* Tables */
+table{ width:100%; border-collapse:collapse; margin-top:12px; font-size:0.95rem; }
+table th, table td{ border:1px solid #ccc; padding:10px; text-align:left; }
+table th{ background:#e6f2f2; color:var(--teal-dark); }
+
+/* Footer */
+footer{ background:#f2f2f2; padding:15px; text-align:center; margin-top:36px; font-size:.9rem; color:#333; }
+
+/* ---------------------------
+   Image centering utilities
+   --------------------------- */
+
+/* Explicit center utility */
+.img-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Center images inside inline text blocks by centering the parent */
+.text-center { text-align: center; }
+.text-center img,
+.text-center picture,
+.text-center svg,
+.text-center video {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+}
+
+/* Center images inside flex containers */
+.media-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.media-center img,
+.media-center picture,
+.media-center svg,
+.media-center video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------------------------
+   Hamburger toggle (very small screens)
+   --------------------------- */
+
+/* Toggle button base (hidden by default; shown on very small screens) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--teal-dark);
+  border-radius: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Visual hamburger lines */
+.nav-toggle .bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--teal-dark);
+  margin: 4px 0;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+/* Collapsed/expanded nav states */
+.header-nav.collapsed, .site-list.collapsed {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.header-nav.expanded, .site-list.expanded {
+  max-height: 1000px; /* large enough to show items; overflow hidden keeps it safe */
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Animated hamburger to X when active */
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------------------------
+   Responsive breakpoints
+   --------------------------- */
+
+/* Tablet and small laptops */
+@media (max-width: 768px){
+  header{ padding:18px 12px 10px; }
+  header h1{ font-size:1.4rem; }
+  .header-nav, .site-list{ gap:6px; }
+  .header-nav a, .site-list a{ padding:12px 12px; font-size:0.98rem; }
+  .container{ width:94%; }
+  table th, table td{ padding:8px; font-size:0.92rem; }
+
+  /* Prevent very tall images from dominating small screens */
+  img, picture, svg, video { max-height: 70vh; object-fit: contain; }
+}
+
+/* Mobile phones */
+@media (max-width: 480px){
+  header{ padding:14px 10px; }
+  header h1{ font-size:1.15rem; margin-bottom:8px; }
+
+  /* show the toggle button */
+  .nav-toggle { display: inline-flex; }
+
+  /* nav row helper for header layout */
+  header .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  /* nav lists stack and are collapsed by default on very small screens */
+  .header-nav, .site-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* spacing for nav items when expanded */
+  .header-nav.expanded a, .site-list.expanded a {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .header-nav a, .site-list a{
+    padding:14px;
+    text-align:center;
+    font-size:1rem;
+  }
+
+  main, .container{ padding:0 6px; }
+  table th, table td{ padding:6px; font-size:0.9rem; }
+
+  /* Further limit image height on very small screens */
+  img, picture, svg, video { max-height: 55vh; }
+}
+
+/* ---------------------------
+   Small-screen tweaks for centered images
+   --------------------------- */
+@media (max-width: 768px) {
+  .img-center, img { max-height: 70vh; }
+}
+@media (max-width: 480px) {
+  .img-center, img { max-height: 55vh; }
+}
+
+
+
+
+

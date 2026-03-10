@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>CSS Demo Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSSdemo.css">
+</head>
+<body>
+    <header>
+      <h1>CSS Playground</h1>
+      <h2>The Beauty of <abbr title="Cascading Style Sheets">CSS</abbr> Design</h2>
+       
+     <button id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle light and dark theme"
+        title="Toggle light / dark">
+     <!-- the sun and moon icon on the top of the page under the header -->
+     <svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+     <g id="icon-sun" style="display:none;">
+      <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+      <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.2" y1="4.2" x2="5.6" y2="5.6"></line>
+        <line x1="18.4" y1="18.4" x2="19.8" y2="19.8"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.2" y1="19.8" x2="5.6" y2="18.4"></line>
+        <line x1="18.4" y1="5.6" x2="19.8" y2="4.2"></line>
+      </g>
+    </g>
+    <g id="icon-moon" style="display:none;">
+      <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+    </g>
+   </svg>
+   </button>
+   </header>
+    
+
+   <nav aria-label="Main navigation">
+     <ul class="header-nav"> 
+       <li><a href="index.html">Home(Index)</a></li>
+       <li><a href="cssdemo.html" aria-current="page">cssdemo</a></li>
+       <li><a href="jsdemo.html">JSdemo</a></li>
+     </ul>
+   </nav>
+      <h2>A bit about this page</h2>
+      <p>My name is Ellie Jimmick and I am on the first year of Cybersecurity degree</p>
+      <p>A demonstration of what I can accomplish using vanilla CSS. This is part of my third assignment
+        in Software Development</p>
+      <h2>Cascading Style Sheets (CSS)</h2>
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN definition of CSS </a> is    </p>
+      <blockquote cite="https://developer.mozilla.org/en-US/docs/Web/CSS">
+        "a stylesheet language used to describe the presentation of a document written in HTML or XML (including XML dialects such as SVG, MathML or XHTML). CSS describes how elements should be rendered on screen, on paper, in speech, or on other media." (W3C(2022))
+      </blockquote>
+       <h2>What is CSS</h2>
+      <p>CSS is for the styling of web content, such as colours and layout. It allows the look and feel of the web
+        content to change when on different types of devices with different sized screens, such as computers and mobile
+        phones</p>
+      <p>The separation of HTML from CSS makes it easier for the developer to maintain web applications as you can share
+        style sheets across your pages, and style the pages differently in different situations. This is referred to as
+        the separation of content from presentation.</p>
+      <p>CSS is made up of a number of <a href="https://www.w3.org/Style/CSS/current-work">different CSS
+          specifications.</a>, which are in these different statuses </p>
+      <ul>
+        <li>FPWD - First Public Working Draft</li>
+        <li>WD - Working Draft</li>
+        <li>CR - Candidate Recommendation</li>
+        <li>CRD - Candidate Recommendation Draft</li>
+        <li>PR - Proposed Recommendation</li>
+        <li>REC - Recommendation</li>
+        <li>SPSD - Superseded Recommendation</li>
+      </ul>
+      <p><a href="https://www.w3.org/Style/CSS/">Take a look at the CSS standards on the W3C site</a></p>
+      <h2>Where did this idea come from?</h2>
+      <p>Inspiration for the content on this page came from <a href="http://daveshea.com/projects/zen/">Dave Shea CSS Zen
+          Garden</a>and a modern take on this by <a href="https://stylestage.dev/">Stephanie Eckles Style Stage</a>. Do take a look at these to get
+        inspiration on what CSS can do now.</p>
+      <p>Places to look for CSS tips and tricks include the following:</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN Web Docs CSS Pages</a></li>
+        <li><a href="https://web.dev/learn/css/">Web Dev Learn CSS</a></li>
+        <li><a href="https://moderncss.dev/">Modern CSS Solutions</a></li>
+        <li><a href="https://css-tricks.com/">CSS Tricks</a></li>
+      </ul>
+      <p>Some examples of modern CSS include:</p>
+      <ul>
+        <li>Flexbox</li>
+        <li>Grid</li>
+        <li>custom variables</li>
+        <li>@supports()</li>
+        <li>gradients</li>
+        <li>animation</li>
+        <li>3D transforms</li>
+        <li>subgrid</li>
+        <li>calc()</li>
+        <li>container queries</li>        
+      </ul>
+  <footer>
+    <p>
+      Created by Ellie Jimmick, Student ID: 25014489.  
+      This webpage is part of an assignment 3 for the Software Development module at the University of Staffordshire for my Cybersecurity degree.
+    </p>
+  </footer>
+   <script>
+   (function () {
+    // Query the toggle and nav lists
+    const toggle = document.querySelector('.nav-toggle');
+    const navLists = Array.from(document.querySelectorAll('.header-nav, .site-list'));
+
+    if (!toggle || navLists.length === 0) return;
+
+    // Initialize collapsed state for small screens
+    function init() {
+      toggle.setAttribute('aria-expanded', 'false');
+      navLists.forEach(list => {
+        list.classList.add('collapsed');
+        list.classList.remove('expanded');
+      });
+    }
+
+    // Toggle handler
+    function toggleNav() {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      navLists.forEach(list => {
+        list.classList.toggle('collapsed', expanded);
+        list.classList.toggle('expanded', !expanded);
+      });
+    }
+
+    // Close nav when Escape pressed
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        toggle.setAttribute('aria-expanded', 'false');
+        navLists.forEach(list => {
+          list.classList.add('collapsed');
+          list.classList.remove('expanded');
+        });
+      }
+    }
+
+    // Attach events
+    toggle.addEventListener('click', toggleNav);
+    document.addEventListener('keydown', onKey);
+
+    // Run init on load
+    init();
+
+    // Optional: keep state consistent on resize (collapse when leaving small-screen)
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(min-width: 481px)').matches) {
+        // ensure nav is visible on larger screens and remove collapsed/expanded classes
+        navLists.forEach(list => {
+          list.classList.remove('collapsed', 'expanded');
+          list.style.maxHeight = '';
+          list.style.opacity = '';
+          list.style.pointerEvents = '';
+        });
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        // re-init for small screens
+        init();
+      }
+    });
+  })();
+ </script>
+ <script>
+ (function () {
+  const STORAGE_KEY = 'site-theme'; // 'light' | 'dark' | null
+  const html = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+
+  const iconSun = toggle.querySelector('#icon-sun');
+  const iconMoon = toggle.querySelector('#icon-moon');
+
+  // Helper: apply theme to document
+  function applyTheme(theme, persist = false) {
+    if (theme === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.setAttribute('aria-pressed', 'true');
+      if (iconSun) iconSun.style.display = 'none';
+      if (iconMoon) iconMoon.style.display = 'block';
+    } else {
+      html.removeAttribute('data-theme');
+      toggle.setAttribute('aria-pressed', 'false');
+      if (iconSun) iconSun.style.display = 'block';
+      if (iconMoon) iconMoon.style.display = 'none';
+    }
+    if (persist) localStorage.setItem(STORAGE_KEY, theme);
+  }
+
+  // Determine system preference
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+  // Initialize: prefer stored value, otherwise system preference
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored === 'dark' || stored === 'light') {
+    applyTheme(stored, false);
+  } else {
+    applyTheme(mq && mq.matches ? 'dark' : 'light', false);
+  }
+
+  // Toggle handler (manual override)
+  toggle.addEventListener('click', function () {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
+  // Keyboard: allow Space/Enter to toggle when focused
+  toggle.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      toggle.click();
+    }
+  });
+
+  // If user has not set a manual preference, respond to system changes
+  if (mq && typeof mq.addEventListener === 'function') {
+    mq.addEventListener('change', function (e) {
+      const storedNow = localStorage.getItem(STORAGE_KEY);
+      if (storedNow !== 'dark' && storedNow !== 'light') {
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+    });
+  } else if (mq && typeof mq.addListener === 'function') {
+    mq.addListener(function (e) {
+      const storedNow = localStorage.getItem(STORAGE_KEY);
+      if (storedNow !== 'dark' && storedNow !== 'light') {
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+ })();
+ </script>
+
+
+</body>
+</html>
+

@@ -1,0 +1,245 @@
+/* ------------------------------------------
+   CSS VARIABLES — PROFESSIONAL PURPLE & GOLD
+------------------------------------------- */
+:root {
+    /* Colour Palette */
+    --clr-bg: #f7f3e9;              /* soft warm neutral background */
+    --clr-text: #2d1b4e;            /* deep professional purple */
+    --clr-accent: #7a3bd1;          /* refined royal purple */
+    --clr-accent-2: #c9a227;        /* elegant gold */
+
+    /* Typography & Spacing */
+    --font-main: "Poppins", Arial, sans-serif;
+    --font-alt: "Segoe UI", Helvetica, sans-serif;
+    --space: 1rem;
+   
+    /* Transitions for theme changes (swift change) */
+    --theme-transition: color .18s ease, background-color .18s ease, border-color
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --clr-bg: #1b132b;          /* deep muted purple */
+        --clr-text: #f8f4e6;        /* soft cream */
+        --clr-accent: #b68cff;      /* lighter purple accent */
+        --clr-accent-2: #e0c46c;    /* warm gold */
+    }
+}
+ 
+/* Dark mode overrides using the user's device when icon/button is clicked */
+@media (prefers-color-scheme: dark) {
+  :root{
+    --teal: #4aa0a0;
+    --teal-dark: #9bd7d7; /* lighter colours for contrast on dark background */
+    --gold: rgb(225,206,68);
+
+    --bg: #0b0d0f;
+    --surface: #0f1315;
+    --muted: #0b0f10;
+    --text: #e6eef0;
+    --text-muted: #b7c3c4;
+    --border: rgba(255,255,255,0.06);
+    --header-grad-1: #052a2a;
+    --header-grad-2: #073737;
+    --header-grad-3: #0b5a5a;
+    --header-grad-4: #083737;
+    --shadow: rgba(0,0,0,.6);
+  }
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: transparent;
+  border: 1px solid rgb(0, 0, 0);
+  color: var(--text);
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.theme-toggle:focus { outline: 3px solid rgba(90,160,160,0.18); outline-offset: 2px; }
+.theme-toggle .theme-icon { display: block; color: var(--text); }
+
+/* Slightly different border in dark mode */
+@media (prefers-color-scheme: dark) {
+  .theme-toggle { border-color: rgba(255,255,255,0.06); }
+}
+
+/* If you use the data-theme attribute override */
+:root[data-theme="dark"] .theme-toggle { border-color: rgba(255,255,255,0.06); color: var(--text); }
+
+
+
+  /* transparent backgrounds on dark surfaces */
+  img, picture, svg, video {
+    background-color: transparent;
+  }
+}
+
+
+/* ------------------------------------------
+   HEADER — CLEAN, ELEGANT, PROFESSIONAL
+------------------------------------------- */
+header {
+    background: var(--clr-accent);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+
+    /* Subtle, modern shadow */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+
+    /* Thin gold underline for sophistication */
+    border-bottom: 3px solid var(--clr-accent-2);
+}
+
+header h1,
+header h2 {
+    margin: 0.4rem 0;
+    color: black;
+    font-family: var(--font-main);
+}
+
+/* Reset defaults (small)*/
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
+  background: var(--bg);
+  transition: var(--theme-transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ------------------------------------------
+   GLOBAL BASE STYLES – MOBILE FIRST
+------------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    font-family: var(--font-main), var(--font-alt), sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ------------------------------------------
+   NAVIGATION – MOBILE FIRST (fixed bottom)
+------------------------------------------- */
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--clr-accent);
+    padding: 0.5rem;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: black; 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Example nested rules (supported in modern CSS) */
+nav {
+    ul li {
+        a:hover {
+            color: var(--clr-accent-2);
+        }
+    }
+}
+
+/* ------------------------------------------
+   FLEXBOX EXAMPLE (4 ITEMS)
+------------------------------------------- */
+.features {
+    display: flex;
+    gap: var(--space);
+    padding: var(--space);
+}
+
+.features .item {
+    flex: 1 1 40%;
+    background: var(--clr-accent-2);
+    padding: var(--space);
+    border-radius: 0.5rem;
+}
+
+/* ------------------------------------------
+   GRID EXAMPLE (4 ITEMS)
+------------------------------------------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space);
+    padding: var(--space);
+}
+
+/* ------------------------------------------
+   MEDIA QUERIES FOR TABLET / DESKTOP
+------------------------------------------- */
+@media (min-width: 600px) {
+    /* Navigation becomes sticky top */
+    nav {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .features {
+        flex-direction: row;
+    }
+}
+/* ---------------------------
+   Optional: force light or dark via data-theme attribute
+   (useful if you want to allow a manual toggle in the future)
+   --------------------------- */
+
+/* <html data-theme="dark"> will apply dark theme */
+:root[data-theme="dark"] {
+  --teal: #4aa0a0;
+  --teal-dark: #9bd7d7;
+  --gold: rgb(225,206,68);
+  --bg: #0b0d0f;
+  --surface: #0f1315;
+  --muted: #0b0f10;
+  --text: #e6eef0;
+  --text-muted: #b7c3c4;
+  --border: rgba(255,255,255,0.06);
+  --header-grad-1: #052a2a;
+  --header-grad-2: #073737;
+  --header-grad-3: #0b5a5a;
+  --header-grad-4: #083737;
+  --shadow: rgba(0,0,0,.6);
+}
